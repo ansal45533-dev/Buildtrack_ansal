@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+
+# SQLite databases and Prisma local data
+*.db
+*.db-journal
+*.sqlite
+
+# Backups and exports (never commit data)
+backups/
+exports/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
