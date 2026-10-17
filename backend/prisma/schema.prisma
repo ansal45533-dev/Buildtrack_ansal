@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Role {
+  SITE_USER
+  SUPERVISOR
+  ADMIN
+}
+
+enum ProjectStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum MovementType {
+  RECEIPT
+  USAGE
+  RETURN_TO_STORE
+  RETURN_TO_SUPPLIER
+  DAMAGED
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(SITE_USER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  projectsCreated  Project[]       @relation("ProjectCreator")
+  memberships      ProjectMember[]
+  movementsCreated Movement[]      @relation("MovementCreator")
+  movementsUpdated Movement[]      @relation("MovementUpdater")
+  exportLogs       ExportLog[]
+}
+
+model Project {
+  id          Int           @id @default(autoincrement())
+  name        String
+  location    String?
+  status      ProjectStatus @default(ACTIVE)
+  createdById Int
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  createdBy  User            @relation("ProjectCreator", fields: [createdById], references: [id])
+  members    ProjectMember[]
+  materials  Material[]
+  exportLogs ExportLog[]
+}
+
+model ProjectMember {
+  userId    Int
+  projectId Int
+
+  user    User    @relation(fields: [userId], references: [id])
+  project Project @relation(fields: [projectId], references: [id])
+
+  @@id([userId, projectId])
+}
+
+model Supplier {
+  id        Int      @id @default(autoincrement())
+  name      String
+  contact   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  materials Material[]
+}
+
+model Material {
+  id           Int      @id @default(autoincrement())
+  projectId    Int
+  name         String
+  unit         String
+  reorderLevel Float    @default(0)
+  supplierId   Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  project   Project    @relation(fields: [projectId], references: [id])
+  supplier  Supplier?  @relation(fields: [supplierId], references: [id])
+  movements Movement[]
+
+  @@unique([projectId, name])
+  @@index([projectId])
+}
+
+model Movement {
+  id          Int          @id @default(autoincrement())
+  materialId  Int
+  type        MovementType
+  quantity    Float
+  date        DateTime
+  reference   String?
+  note        String?
+  createdById Int
+  updatedById Int?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  material  Material @relation(fields: [materialId], references: [id])
+  createdBy User     @relation("MovementCreator", fields: [createdById], references: [id])
+  updatedBy User?    @relation("MovementUpdater", fields: [updatedById], references: [id])
+
+  @@index([materialId, date])
+}
+
+model ExportLog {
+  id          Int       @id @default(autoincrement())
+  projectId   Int
+  fromDate    DateTime?
+  toDate      DateTime?
+  createdById Int
+  createdAt   DateTime  @default(now())
+
+  project   Project @relation(fields: [projectId], references: [id])
+  createdBy User    @relation(fields: [createdById], references: [id])
+}
