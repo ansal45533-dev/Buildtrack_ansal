@@ -8,6 +8,7 @@ import { materialsRouter } from "./materials.routes.js";
 import { movementsRouter } from "./movements.routes.js";
 import { movementEditRouter } from "./movementEdit.routes.js";
 import { stockRouter } from "./stock.routes.js";
+import { analyticsRouter } from "./analytics.routes.js";
 
 export const apiRouter = Router();
 
@@ -20,3 +21,4 @@ apiRouter.use(materialsRouter);
 apiRouter.use(movementsRouter);
 apiRouter.use(movementEditRouter);
 apiRouter.use(stockRouter);
+apiRouter.use(analyticsRouter);
