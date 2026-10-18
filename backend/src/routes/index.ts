@@ -6,6 +6,7 @@ import { projectsRouter } from "./projects.routes.js";
 import { suppliersRouter } from "./suppliers.routes.js";
 import { materialsRouter } from "./materials.routes.js";
 import { movementsRouter } from "./movements.routes.js";
+import { stockRouter } from "./stock.routes.js";
 
 export const apiRouter = Router();
 
@@ -16,3 +17,4 @@ apiRouter.use("/projects", projectsRouter);
 apiRouter.use("/suppliers", suppliersRouter);
 apiRouter.use(materialsRouter);
 apiRouter.use(movementsRouter);
+apiRouter.use(stockRouter);
