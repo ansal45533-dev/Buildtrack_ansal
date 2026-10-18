@@ -17,3 +17,19 @@ export async function getAccessibleProject(user: AuthUser, projectId: number) {
   }
   return project;
 }
+
+// Same idea for a material: it is reachable only through a project the user can open.
+export async function getAccessibleMaterial(user: AuthUser, materialId: number) {
+  const material = await prisma.material.findFirst({
+    where: {
+      id: materialId,
+      project:
+        user.role === "ADMIN" ? {} : { members: { some: { userId: user.id } } },
+    },
+    include: { project: true },
+  });
+  if (!material) {
+    throw new AppError(404, "MATERIAL_NOT_FOUND", "Material not found");
+  }
+  return material;
+}
