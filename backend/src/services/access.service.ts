@@ -33,3 +33,21 @@ export async function getAccessibleMaterial(user: AuthUser, materialId: number) 
   }
   return material;
 }
+
+// And for a movement: reachable only through its material's project.
+export async function getAccessibleMovement(user: AuthUser, movementId: number) {
+  const movement = await prisma.movement.findFirst({
+    where: {
+      id: movementId,
+      material: {
+        project:
+          user.role === "ADMIN" ? {} : { members: { some: { userId: user.id } } },
+      },
+    },
+    include: { material: { include: { project: true } } },
+  });
+  if (!movement) {
+    throw new AppError(404, "MOVEMENT_NOT_FOUND", "Movement not found");
+  }
+  return movement;
+}
