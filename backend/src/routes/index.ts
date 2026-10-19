@@ -10,6 +10,7 @@ import { movementEditRouter } from "./movementEdit.routes.js";
 import { stockRouter } from "./stock.routes.js";
 import { analyticsRouter } from "./analytics.routes.js";
 import { dashboardRouter } from "./dashboard.routes.js";
+import { exportRouter } from "./export.routes.js";
 
 export const apiRouter = Router();
 
@@ -24,3 +25,4 @@ apiRouter.use(movementEditRouter);
 apiRouter.use(stockRouter);
 apiRouter.use(analyticsRouter);
 apiRouter.use(dashboardRouter);
+apiRouter.use(exportRouter);

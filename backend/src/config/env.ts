@@ -18,4 +18,6 @@ export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",
   jwtSecret,
   jwtExpiresInSeconds: Number(process.env.JWT_EXPIRES_IN_SECONDS ?? 28800),
+  databaseUrl: process.env.DATABASE_URL ?? "file:./dev.db",
+  backupDir: process.env.BACKUP_DIR ?? "./backups",
 };
