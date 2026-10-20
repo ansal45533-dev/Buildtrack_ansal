@@ -1,13 +1,21 @@
+import { Navigate, Route, Routes } from "react-router";
+import { Layout } from "./components/Layout";
+import { RequireAuth } from "./components/RequireAuth";
+import { DashboardPage } from "./pages/DashboardPage";
+import { LoginPage } from "./pages/LoginPage";
+
 function App() {
   return (
-    <main className="app">
-      <h1>BuildTrack</h1>
-      <p className="tagline">
-        Turn material records into less waste and better planning.
-      </p>
-      <p className="status">Frontend is running.</p>
-    </main>
-  )
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route element={<RequireAuth />}>
+        <Route element={<Layout />}>
+          <Route index element={<DashboardPage />} />
+        </Route>
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
 }
 
-export default App
+export default App;
