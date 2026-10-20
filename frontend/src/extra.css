@@ -1,0 +1,20 @@
+.projectbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.projectbar-label { font-weight: 700; font-size: 0.9rem; }
+.select { width: auto; min-width: 240px; }
+.grid .card { margin-bottom: 0; }
+.chart-box { width: 100%; }
+.legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+.dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.35rem; }
+.dot-bad { background: var(--bad); }
+.dot-ok { background: var(--ok); }
+.stat-bad .stat-value { color: var(--bad); }
+.stat-ok .stat-value { color: var(--ok); }
+.empty { text-align: center; padding: 1.2rem; color: var(--muted); }
