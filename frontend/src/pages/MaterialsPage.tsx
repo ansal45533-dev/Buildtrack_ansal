@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { api, ApiError } from "../api/client";
 import type { Material, StockItem, StockResponse, Supplier } from "../api/inventoryTypes";
 import { useAuth } from "../auth/context";
@@ -228,7 +229,9 @@ export function MaterialsPage() {
                 <tbody>
                   {rows.map(({ material, stock }) => (
                     <tr key={material.id}>
-                      <td>{material.name}</td>
+                      <td>
+                        <Link to={`/materials/${material.id}`}>{material.name}</Link>
+                      </td>
                       <td>{material.supplier?.name ?? "-"}</td>
                       <td className="num">
                         {formatQty(stock.current_stock)} {material.unit}

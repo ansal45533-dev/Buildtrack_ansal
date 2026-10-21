@@ -3,6 +3,7 @@ import { Layout } from "./components/Layout";
 import { RequireAuth } from "./components/RequireAuth";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
+import { MaterialDetailPage } from "./pages/MaterialDetailPage";
 import { MaterialsPage } from "./pages/MaterialsPage";
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
         <Route element={<Layout />}>
           <Route index element={<DashboardPage />} />
           <Route path="materials" element={<MaterialsPage />} />
+          <Route path="materials/:id" element={<MaterialDetailPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
