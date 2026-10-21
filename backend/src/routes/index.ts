@@ -12,6 +12,7 @@ import { stockRouter } from "./stock.routes.js";
 import { analyticsRouter } from "./analytics.routes.js";
 import { dashboardRouter } from "./dashboard.routes.js";
 import { exportRouter } from "./export.routes.js";
+import { membersRouter } from "./members.routes.js";
 
 export const apiRouter = Router();
 
@@ -28,3 +29,4 @@ apiRouter.use(stockRouter);
 apiRouter.use(analyticsRouter);
 apiRouter.use(dashboardRouter);
 apiRouter.use(exportRouter);
+apiRouter.use(membersRouter);

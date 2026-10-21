@@ -20,6 +20,7 @@ const NAV: NavItem[] = [
   { to: "/projects", label: "Projects", end: false, roles: MANAGERS },
   { to: "/suppliers", label: "Suppliers", end: false, roles: MANAGERS },
   { to: "/reports", label: "Reports", end: false, roles: MANAGERS },
+  { to: "/users", label: "Users", end: false, roles: ["ADMIN"] },
   { to: "/admin", label: "Admin", end: false, roles: ["ADMIN"] },
 ];
 

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { api, ApiError } from "../api/client";
 import type { Project } from "../api/types";
+import { useAuth } from "../auth/context";
+import { MembersPanel } from "../components/MembersPanel";
 import { Modal } from "../components/Modal";
 import { ProjectForm } from "../components/ProjectForm";
 import { useProject } from "../project/context";
@@ -8,10 +10,12 @@ import { useProject } from "../project/context";
 type Filter = "ALL" | "ACTIVE" | "ARCHIVED";
 
 export function ProjectsPage() {
+  const { user } = useAuth();
   const { projects, error, selected, select, reload } = useProject();
   const [filter, setFilter] = useState<Filter>("ALL");
   const [editing, setEditing] = useState<Project | "new" | null>(null);
   const [archiving, setArchiving] = useState<Project | null>(null);
+  const [membersOf, setMembersOf] = useState<Project | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -134,6 +138,16 @@ export function ProjectsPage() {
                         >
                           Edit
                         </button>
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-small"
+                          onClick={() => {
+                            setNotice(null);
+                            setMembersOf(p);
+                          }}
+                        >
+                          Members
+                        </button>
                         {p.status === "ACTIVE" ? (
                           <button
                             type="button"
@@ -176,6 +190,12 @@ export function ProjectsPage() {
             onSaved={(saved) => onSaved(saved, editing === "new")}
             onCancel={() => setEditing(null)}
           />
+        </Modal>
+      )}
+
+      {membersOf && user && (
+        <Modal title={`Members: ${membersOf.name}`} onClose={() => setMembersOf(null)}>
+          <MembersPanel projectId={membersOf.id} currentUserId={user.id} onClose={() => setMembersOf(null)} />
         </Modal>
       )}
 

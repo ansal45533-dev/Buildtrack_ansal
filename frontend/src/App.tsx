@@ -10,6 +10,7 @@ import { MaterialsPage } from "./pages/MaterialsPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { ReportsPage } from "./pages/ReportsPage";
 import { SuppliersPage } from "./pages/SuppliersPage";
+import { UsersPage } from "./pages/UsersPage";
 
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
 
           <Route element={<RequireRole roles={["ADMIN"]} />}>
             <Route path="admin" element={<AdminPage />} />
+            <Route path="users" element={<UsersPage />} />
           </Route>
         </Route>
       </Route>
