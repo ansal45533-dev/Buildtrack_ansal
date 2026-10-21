@@ -6,7 +6,10 @@ import { ProjectBar } from "./ProjectBar";
 import "../extra.css";
 
 // More links are added here as we build more pages.
-const NAV = [{ to: "/", label: "Dashboard", end: true }];
+const NAV = [
+  { to: "/", label: "Dashboard", end: true },
+  { to: "/materials", label: "Materials", end: false },
+];
 
 export function Layout() {
   const { user, logout } = useAuth();
