@@ -38,7 +38,7 @@ export function setUnauthorizedHandler(handler: (() => void) | null): void {
   unauthorizedHandler = handler;
 }
 
-type QueryValue = string | number | boolean | null | undefined;
+export type QueryValue = string | number | boolean | null | undefined;
 
 interface RequestOptions {
   method?: "GET" | "POST" | "PUT" | "DELETE";
@@ -105,4 +105,44 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
     unauthorizedHandler?.();
   }
   throw error;
+}
+
+// Downloads a file the API protects with the login token (like the CSV export).
+// A plain link cannot send the token, so we fetch the file and save it ourselves.
+export async function downloadFile(
+  path: string,
+  query: Record<string, QueryValue>,
+  fallbackName: string
+): Promise<string> {
+  const headers: Record<string, string> = {};
+  const token = getToken();
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+
+  let res: Response;
+  try {
+    res = await fetch(buildUrl(path, query), { headers });
+  } catch {
+    throw new ApiError(0, "NETWORK_ERROR", "Cannot reach the server. Is the backend running?");
+  }
+
+  if (!res.ok) {
+    const error = await readError(res);
+    if (res.status === 401) unauthorizedHandler?.();
+    throw error;
+  }
+
+  const disposition = res.headers.get("Content-Disposition") ?? "";
+  const match = /filename="?([^";]+)"?/i.exec(disposition);
+  const filename = match?.[1] ?? fallbackName;
+
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  return filename;
 }

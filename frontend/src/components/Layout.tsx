@@ -1,18 +1,31 @@
 import { NavLink, Outlet } from "react-router";
 import { useAuth } from "../auth/context";
-import { ROLE_LABEL } from "../api/types";
+import { ROLE_LABEL, type Role } from "../api/types";
 import { ProjectProvider } from "../project/ProjectProvider";
 import { ProjectBar } from "./ProjectBar";
 import "../extra.css";
 
-// More links are added here as we build more pages.
-const NAV = [
+interface NavItem {
+  to: string;
+  label: string;
+  end: boolean;
+  roles?: Role[];
+}
+
+const MANAGERS: Role[] = ["SUPERVISOR", "ADMIN"];
+
+const NAV: NavItem[] = [
   { to: "/", label: "Dashboard", end: true },
   { to: "/materials", label: "Materials", end: false },
+  { to: "/projects", label: "Projects", end: false, roles: MANAGERS },
+  { to: "/suppliers", label: "Suppliers", end: false, roles: MANAGERS },
+  { to: "/reports", label: "Reports", end: false, roles: MANAGERS },
+  { to: "/admin", label: "Admin", end: false, roles: ["ADMIN"] },
 ];
 
 export function Layout() {
   const { user, logout } = useAuth();
+  const items = NAV.filter((i) => !i.roles || (user !== null && i.roles.includes(user.role)));
 
   return (
     <ProjectProvider>
@@ -21,7 +34,7 @@ export function Layout() {
           <div className="topbar-inner">
             <span className="brand">BuildTrack</span>
             <nav className="nav" aria-label="Main">
-              {NAV.map((item) => (
+              {items.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
