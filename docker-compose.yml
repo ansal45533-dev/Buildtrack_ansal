@@ -1,0 +1,69 @@
+name: buildtrack
+
+services:
+  # Runs once before the API: creates or updates the database tables.
+  migrate:
+    build:
+      context: ./backend
+      target: tools
+    command: ["npx", "prisma", "migrate", "deploy"]
+    environment:
+      DATABASE_URL: file:/data/buildtrack.db
+    volumes:
+      - data:/data
+    restart: "no"
+
+  api:
+    build:
+      context: ./backend
+      target: runtime
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      DATABASE_URL: file:/data/buildtrack.db
+      BACKUP_DIR: /backups
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the .env file, at least 32 characters}
+      JWT_EXPIRES_IN_SECONDS: ${JWT_EXPIRES_IN_SECONDS:-28800}
+    volumes:
+      - data:/data
+      - backups:/backups
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    # No "ports" on purpose: only the web container can reach the API.
+
+  web:
+    build:
+      context: ./frontend
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Started by hand only: demo seed and restore.  docker compose run --rm tools <command>
+  tools:
+    build:
+      context: ./backend
+      target: tools
+    profiles: ["tools"]
+    environment:
+      NODE_ENV: development # the demo seed refuses to run when NODE_ENV is production
+      DATABASE_URL: file:/data/buildtrack.db
+      BACKUP_DIR: /backups
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the .env file, at least 32 characters}
+    volumes:
+      - data:/data
+      - backups:/backups
+
+volumes:
+  data:
+  backups:

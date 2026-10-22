@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+backups
+exports
+test-backups
+tests
+vitest.config.ts
+tsconfig.test.json
+src/generated
+npm-debug.log*
