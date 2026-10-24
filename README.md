@@ -57,7 +57,7 @@ NGINX and forwards `/api` to the backend, so the browser always sees a single or
 You need Docker Desktop (it must be running) and Git.
 
 ```powershell
-git clone <your-repository-url> buildtrack
+git clone https://github.com/ansal45533-dev/Buildtrack_ansal.git buildtrack
 cd buildtrack
 
 # 1. Create the settings file and put your own secret in it (at least 32 characters).
